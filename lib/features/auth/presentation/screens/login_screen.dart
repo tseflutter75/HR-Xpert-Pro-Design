@@ -56,262 +56,252 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       body: LoginBackground(
-        child: SingleChildScrollView(
-          child: Form(
-            key: _fromKey,
-            child: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(30.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(height: 120),
-                    Image.asset("assets/images/logo.png", width: 270),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight:
+                    screenHeight -
+                    MediaQuery.of(context).padding.top -
+                    MediaQuery.of(context).padding.bottom,
+              ),
+              child: IntrinsicHeight(
+                child: Form(
+                  key: _fromKey,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // লোগোসহ পুরো ব্লকটা নিচে নামানোর জন্য
+                        const Spacer(),
 
-                    const SizedBox(height: 60),
-                    Text(
-                      "Sign In to Continue",
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: const Color.fromARGB(255, 32, 0, 87),
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+                        // Logo
+                        Image.asset("assets/images/logo.png", width: 240),
 
-                    ///    /////////////////////////////////////////////////
-                    const SizedBox(height: 30),
-                    TextFormField(
-                      controller: _emailcontroller,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: InputDecoration(
-                        prefixIcon: Icon(Icons.person_outline),
-                        isDense: true,
-                        filled: true,
-                        fillColor: Colors.white,
+                        const SizedBox(height: 18),
 
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
+                        const Text(
+                          "Sign In to Continue",
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Color.fromARGB(255, 20, 15, 65),
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
 
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
-                          ),
-                        ),
+                        const SizedBox(height: 18),
 
-                        disabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
-                          ),
-                        ),
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-
-                        hintText: "Username / Email",
-
-                        hintStyle: TextStyle(color: Colors.black, fontSize: 14),
-                      ),
-                      validator: (String? value) {
-                        if (value == null || value.isEmpty) {
-                          return "enter the email";
-                        }
-                        return null;
-                      },
-                    ),
-                    const SizedBox(height: 26),
-
-                    TextFormField(
-                      controller: _passwordcontroller,
-                      obscureText: _obscurePassword,
-                      keyboardType: TextInputType.text,
-                      decoration: InputDecoration(
-                        isDense: true,
-                        prefixIcon: Icon(Icons.lock_outline),
-
-                        hintText: "Enter Password",
-                        hintStyle: TextStyle(color: Colors.black, fontSize: 14),
-                        filled: true,
-                        fillColor: Colors.white,
-
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
-                        ),
-
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
-                          ),
-                        ),
-
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
-                          ),
-                        ),
-
-                        disabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: Colors.grey.shade300,
-                            width: 1.0,
-                          ),
-                        ),
-
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              _obscurePassword = !_obscurePassword;
-                            });
-                          },
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_off
-                                : Icons.visibility,
-                          ),
-                        ),
-                      ),
-                      validator: (String? value) {
-                        if (value == null || value.isEmpty) {
-                          return "enter the correct password";
-                        }
-                        return null;
-                      },
-                    ),
-
-                    SizedBox(height: 5),
-
-                    SizedBox(height: 16),
-
-                    Visibility(
-                      visible: inprogresslogin == false,
-                      replacement: const Center(
-                        child: CustomCircularProgressIndicator(),
-                      ),
-                      child: Container(
-                        width: 370,
-                        height:
-                            56, // Adjusted slightly for better proportions with the design
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            20,
-                          ), // High rounded corners
-                          boxShadow: [
-                            // Bottom ambient shadow
-                            BoxShadow(
-                              color: Colors.blue.withOpacity(0.4),
-                              blurRadius: 12,
-                              offset: const Offset(0, 6),
-                            ),
-                            // Bright bottom glow edge seen in your image
-                            BoxShadow(
-                              color: Colors.white.withOpacity(0.4),
-                              blurRadius: 4,
-                              offset: const Offset(0, 2),
-                            ),
-                          ],
-                          // Outer light border/edge effect
-                          border: Border.all(
-                            color: Colors.white.withOpacity(0.6),
-                            width: 1.5,
-                          ),
-                          // Base blue gradient background
-                          gradient: const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Color(0xFF1A8CFF), // Lighter blue at top
-                              Color(0xFF0055D4), // Deeper blue at bottom
+                        Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.88),
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.06),
+                                blurRadius: 15,
+                                offset: const Offset(0, 5),
+                              ),
                             ],
                           ),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: Stack(
+                          child: Column(
                             children: [
-                              // The Glossy Top Highlight Layer
-                              Positioned(
-                                top: 0,
-                                left: 0,
-                                right: 0,
-                                height: 24, // Covers the top half
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.topCenter,
-                                      end: Alignment.bottomCenter,
-                                      colors: [
-                                        Colors.white.withOpacity(0.4),
-                                        Colors.white.withOpacity(0.05),
-                                      ],
+                              TextFormField(
+                                controller: _emailcontroller,
+                                keyboardType: TextInputType.emailAddress,
+                                decoration: InputDecoration(
+                                  prefixIcon: Icon(
+                                    Icons.person_outline,
+                                    color: Colors.grey.shade700,
+                                  ),
+                                  isDense: true,
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 14,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey.shade300,
+                                      width: 1.0,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF1A8CFF),
+                                      width: 1.2,
+                                    ),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  hintText: "Username / Email",
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                                validator: (String? value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "enter the email";
+                                  }
+                                  return null;
+                                },
+                              ),
+
+                              const SizedBox(height: 16),
+
+                              TextFormField(
+                                controller: _passwordcontroller,
+                                obscureText: _obscurePassword,
+                                keyboardType: TextInputType.text,
+                                decoration: InputDecoration(
+                                  isDense: true,
+                                  prefixIcon: Icon(
+                                    Icons.lock_outline,
+                                    color: Colors.grey.shade700,
+                                  ),
+                                  hintText: "Enter Password",
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 14,
+                                  ),
+                                  filled: true,
+                                  fillColor: Colors.white,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 14,
+                                    vertical: 14,
+                                  ),
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: BorderSide(
+                                      color: Colors.grey.shade300,
+                                      width: 1.0,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xFF1A8CFF),
+                                      width: 1.2,
+                                    ),
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  suffixIcon: IconButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        _obscurePassword = !_obscurePassword;
+                                      });
+                                    },
+                                    icon: Icon(
+                                      _obscurePassword
+                                          ? Icons.visibility_off_outlined
+                                          : Icons.visibility_outlined,
+                                      color: Colors.grey.shade700,
                                     ),
                                   ),
                                 ),
+                                validator: (String? value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "enter the correct password";
+                                  }
+                                  return null;
+                                },
                               ),
-                              // Interactive Material Layer for Tap Handling
-                              Material(
-                                color: Colors.transparent,
-                                child: InkWell(
-                                  onTap: () {
-                                    if (_fromKey.currentState!.validate()) {
-                                      _login();
-                                    }
-                                  },
-                                  borderRadius: BorderRadius.circular(18),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 24.0,
+
+                              const SizedBox(height: 10),
+
+                              TextButton(
+                                onPressed: () {
+                                  // Forgot Password action
+                                },
+                                child: const Text(
+                                  "Forgot Password?",
+                                  style: TextStyle(
+                                    color: Color(0xFF0E5A7A),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              // Simple Sign In Button
+                              Visibility(
+                                visible: !inprogresslogin,
+                                replacement: const Center(
+                                  child: CustomCircularProgressIndicator(),
+                                ),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  height: 54,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xFF1A8CFF),
+                                          Color(0xFF0055D4),
+                                        ],
+                                      ),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.blue.withOpacity(0.3),
+                                          blurRadius: 10,
+                                          offset: const Offset(0, 5),
+                                        ),
+                                      ],
                                     ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        const Spacer(),
-                                        // Centered Text
-                                        Center(
-                                          child: const Text(
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        if (_fromKey.currentState!.validate()) {
+                                          _login();
+                                        }
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.transparent,
+                                        shadowColor: Colors.transparent,
+                                        foregroundColor: Colors.white,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 20,
+                                        ),
+                                      ),
+                                      child: const Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Text(
                                             "Sign In",
                                             style: TextStyle(
-                                              fontSize: 20,
-                                              color: Colors.white,
+                                              fontSize: 18,
                                               fontWeight: FontWeight.w600,
                                               letterSpacing: 0.5,
                                             ),
                                           ),
-                                        ),
-                                        const Spacer(),
-                                        // Trailing Arrow Icon
-                                        Icon(
-                                          Icons.arrow_forward,
-                                          color: Colors.white.withOpacity(0.9),
-                                          size: 22,
-                                        ),
-                                      ],
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: Icon(
+                                              Icons.arrow_forward,
+                                              size: 22,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -319,22 +309,30 @@ class _LoginScreenState extends State<LoginScreen> {
                             ],
                           ),
                         ),
-                      ),
+
+                        const SizedBox(height: 24),
+
+                        const Text(
+                          "Office Management & HR Solution",
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.black54,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        const Text(
+                          "Powered by HR Xpert",
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Color.fromARGB(255, 20, 15, 65),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
                     ),
-
-                    SizedBox(height: 20),
-
-                    SizedBox(height: 160),
-
-                    Text(
-                      "© 2027 HRXpert. All right reserved",
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                  ],
+                  ),
                 ),
               ),
             ),
